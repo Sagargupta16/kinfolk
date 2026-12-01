@@ -12,7 +12,7 @@
 	"bugs": {
 		"url": "https://github.com/Sagargupta16/kinfolk/issues"
 	},
-	"packageManager": "pnpm@12.16.1",
+	"packageManager": "pnpm@12.25.1",
 	"engines": {
 		"node": ">=22"
 	},
@@ -53,7 +53,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.15",
-		"@electric-sql/pglite": "^0.5.10",
+		"@electric-sql/pglite": "^0.6.0",
 		"@tailwindcss/postcss": "^4.3.3",
 		"@types/node": "^26.6.5",
 		"@types/react": "^19.3.0",
