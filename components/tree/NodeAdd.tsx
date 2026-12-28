@@ -13,7 +13,7 @@
  * as "this is who you are editing"; every card wearing them would be 350 buttons on a
  * 117-person tree, and on a phone there is no hover to reveal them on demand anyway.
  */
-import { useStore, ViewportPortal } from "@xyflow/react";
+import { useViewportStore, ViewportPortal } from "@xyflow/react";
 import { Loader2, Mars, Plus, Venus } from "lucide-react";
 import { motion } from "motion/react";
 import {
@@ -92,7 +92,7 @@ export function NodeAddControls({
 	openKey?: string | null;
 	onOpen: (slot: AddSlot) => void;
 }) {
-	const zoom = useStore((state) => state.transform[2]);
+	const zoom = useViewportStore((state) => state.transform[2]);
 	const subject = slots[0]?.target.subjectId;
 
 	/*

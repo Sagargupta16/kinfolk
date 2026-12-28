@@ -31,7 +31,7 @@
  * use, with the viewer in accent. A second colour language in the corner would be one
  * more thing to learn, and the value of an overview is being read without study.
  */
-import { useReactFlow, useStore } from "@xyflow/react";
+import { useReactFlow, useViewportStore } from "@xyflow/react";
 import { Map as MapIcon, X } from "lucide-react";
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { Box } from "@/lib/tree/layout";
@@ -117,9 +117,9 @@ const OverviewShapes = memo(function OverviewShapes({
  * rectangle instead of all 151 boxes above it.
  */
 function ViewportRect({ extent, height }: { extent: Box; height: number }) {
-	const transform = useStore((state) => state.transform);
-	const flowWidth = useStore((state) => state.width);
-	const flowHeight = useStore((state) => state.height);
+	const transform = useViewportStore((state) => state.transform);
+	const flowWidth = useViewportStore((state) => state.width);
+	const flowHeight = useViewportStore((state) => state.height);
 
 	const rect = overviewViewport(extent, height, transform, {
 		width: flowWidth,

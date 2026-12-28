@@ -14,7 +14,7 @@
  * a compositor move rather than a layout. On a narrow canvas it docks along the bottom edge
  * instead, where a phone keyboard expects an input, and still grows from the `+` above it.
  */
-import { useReactFlow, useStore } from "@xyflow/react";
+import { useReactFlow, useViewportStore } from "@xyflow/react";
 import { motion, useAnimate, type Variants } from "motion/react";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { MOTION_ATTR } from "@/lib/theme";
@@ -110,7 +110,7 @@ export function NodeStrip({
 	onClose: () => void;
 	children: ReactNode;
 }) {
-	const [tx, ty, zoom] = useStore((state) => state.transform);
+	const [tx, ty, zoom] = useViewportStore((state) => state.transform);
 	const layer = useRef<HTMLDivElement>(null);
 	const box = useRef<HTMLDivElement>(null);
 	const [size, setSize] = useState({ width: 336, height: 128 });

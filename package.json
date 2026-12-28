@@ -35,7 +35,7 @@
 	},
 	"dependencies": {
 		"@auth/drizzle-adapter": "^1.11.3",
-		"@fontsource-variable/bricolage-grotesque": "^6.0.0",
+		"@fontsource-variable/bricolage-grotesque": "^5.3.0",
 		"@fontsource-variable/inter": "^6.0.0",
 		"@fontsource-variable/jetbrains-mono": "^6.0.0",
 		"@neondatabase/serverless": "^1.2.0",
