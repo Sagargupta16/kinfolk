@@ -1,4 +1,11 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["github>Sagargupta16/shared-workflows"]
+	"extends": ["github>Sagargupta16/shared-workflows"],
+	"packageRules": [
+		{
+			"description": "6.0.0 and 6.0.1 ship the headline cut (optical size 96), which sets every heading about 11% narrower. Fixed upstream in fontsource/fontsource#2026; the next release is allowed through.",
+			"matchPackageNames": ["@fontsource-variable/bricolage-grotesque"],
+			"allowedVersions": "!/^6\\.0\\.[01]$/"
+		}
+	]
 }

@@ -33,7 +33,7 @@ import {
 	useNodesInitialized,
 	useNodesState,
 	useReactFlow,
-	useStore,
+	useViewportStore,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
 import { Crosshair, LocateFixed, Maximize2 } from "lucide-react";
@@ -160,10 +160,20 @@ const LEGIBLE_ZOOM: Record<Lod, number> = {
 const MIN_ZOOM = 0.15;
 const MAX_ZOOM = 1.8;
 
-/** Breathing room round a fit, as React Flow's own fraction-of-viewport padding. */
-const FIT_PADDING = 0.2;
+/**
+ * A fit's padding as the share of the viewport taken on EACH side.
+ *
+ * React Flow 13 reads a bare number as pixels. `extra` is how much larger than its content
+ * the padded viewport is, which is what a bare number meant before.
+ */
+function padBy(extra: number): `${number}%` {
+	return `${(50 * extra) / (1 + extra)}%`;
+}
+
+/** Breathing room round a fit. */
+const FIT_PADDING = padBy(0.2);
 /** More, for a household: a few cards centred in a bare viewport reads as an error. */
-const HOUSEHOLD_PADDING = 0.3;
+const HOUSEHOLD_PADDING = padBy(0.3);
 
 /** Detail levels, in the order `d` cycles them. */
 const LOD_CYCLE: Lod[] = ["full", "compact", "dot"];
@@ -177,8 +187,8 @@ const LOD_CYCLE: Lod[] = ["full", "compact", "dot"];
  * padding factor -- 1.2x here -- and waves through fits that render below the floor it
  * exists to enforce. Worst on a phone, where padding is the largest share.
  */
-function usable(viewport: number, padding: number): number {
-	return viewport - Math.floor((viewport - viewport / (1 + padding)) * 0.5) * 2;
+function usable(viewport: number, padding: `${number}%`): number {
+	return viewport - Math.floor(viewport * Number.parseFloat(padding) * 0.01) * 2;
 }
 
 /**
@@ -384,8 +394,8 @@ function Canvas({
 	// Container size from the store rather than measured here: framing has to know whether
 	// the tree fits BEFORE deciding how to frame, and subscribing means a rotated phone
 	// reframes.
-	const viewportWidth = useStore((state) => state.width);
-	const viewportHeight = useStore((state) => state.height);
+	const viewportWidth = useViewportStore((state) => state.width);
+	const viewportHeight = useViewportStore((state) => state.height);
 
 	/**
 	 * The person whose relations are lit. Relation edges cannot be hovered themselves:
@@ -1256,7 +1266,7 @@ function Canvas({
 
 		// Nobody to show them with, so keep them at their designed size rather than blowing
 		// one card up to fill the viewport.
-		void fitView({ padding: 1.6, duration: travelDuration(), nodes: [anchor], maxZoom: 1 });
+		void fitView({ padding: padBy(1.6), duration: travelDuration(), nodes: [anchor], maxZoom: 1 });
 	}, [homeIds, lod, viewportWidth, viewportHeight, fitView, getNodes, getNodesBounds, setCenter]);
 
 	/**
@@ -1924,6 +1934,11 @@ function Canvas({
 					// controls, for elements that cannot be acted on. People stay focusable; the
 					// lines between them are not destinations.
 					edgesFocusable={false}
+					// Selecting a card must not lift its lines over the other cards.
+					elevateEdgesOnSelect={false}
+					// The palette here is globals.css. React Flow's own dark defaults would paint a
+					// second canvas colour behind the background's edge fade.
+					forceColorMode="light"
 					minZoom={MIN_ZOOM}
 					maxZoom={MAX_ZOOM}
 					proOptions={{ hideAttribution: false }}
@@ -2008,6 +2023,8 @@ function Canvas({
 					 */}
 					<Controls
 						showInteractive={false}
+						// React Flow 13 changed this button default; keep the old framing.
+						fitViewOptions={{ padding: padBy(0.1) }}
 						className="kf-zoom-controls overflow-hidden rounded-lg border border-hairline"
 					/>
 
@@ -2230,7 +2247,7 @@ function TravelButton({ onClick, children }: { onClick: () => void; children: Re
  * and its unmemoised panels, once per frame of every pinch.
  */
 function ZoomVariable() {
-	const zoom = useStore((state) => state.transform[2]);
+	const zoom = useViewportStore((state) => state.transform[2]);
 	useEffect(() => {
 		// On the viewport itself, which is the element the nodes live inside, so the value is
 		// in scope for every card without threading a ref through ReactFlow (which does not
