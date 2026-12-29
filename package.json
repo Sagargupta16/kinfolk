@@ -23,6 +23,7 @@
 		"typecheck": "tsc --noEmit",
 		"test": "vitest run",
 		"lint": "biome check .",
+		"check": "pnpm lint && pnpm typecheck && pnpm --dir frontend typecheck && pnpm test",
 		"format": "biome check --write .",
 		"db:push": "drizzle-kit push",
 		"db:check-migrations": "tsx scripts/check-migrations.mts",

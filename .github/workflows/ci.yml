@@ -36,16 +36,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm lint
-
-      - name: Typecheck both frontends
-        run: |
-          pnpm typecheck
-          pnpm --dir frontend typecheck
-
-      - name: Regression checks with an isolated database
-        run: pnpm test
+      - name: Lint, both typechecks, regression checks with an isolated database
+        # One command for people, agents and CI, so the three cannot drift apart.
+        run: pnpm check
         env:
           DATABASE_URL: ""
           AUTH_SECRET: test-only-not-a-real-secret

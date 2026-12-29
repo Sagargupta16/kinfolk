@@ -191,10 +191,7 @@ Full setup, click by click, is in [docs/SETUP.md](docs/SETUP.md).
 ## Test
 
 ```bash
-pnpm lint
-pnpm test
-pnpm typecheck
-pnpm --dir frontend typecheck
+pnpm check    # lint, both typechecks, tests
 pnpm build
 pnpm --dir frontend build
 ```
