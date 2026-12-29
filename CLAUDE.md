@@ -20,9 +20,7 @@ It is also a contact graph, not only a pedigree. The schema lets anyone be a nod
 - **Package manager**: pnpm
 - **Deploy target**: Vite SPA on GitHub Pages, with the API and server-rendered fallback on Vercel + Neon. See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
-## Deploy state, as of 2026-10-28
-
-0.4.0 was released and deployed on 2026-09-10: the Deploy workflow applied migrations and verified the serving commit, and Pages published on the follow-up HTTPS verification fix (#43). On 2026-10-28 `GET https://kinfolk-neon.vercel.app/api/health` returned `ready`, version 0.8.0, commit `f1a65e2`, database ready, auth configured, and the Pages SPA's `kinfolk-commit` meta named the same commit. The layout below was first recorded on 2026-08-08 and still holds:
+## Deploy state
 
 - The Vite SPA is served from <https://sagargupta.online/kinfolk/> by GitHub Pages.
   Pages uploads only `frontend/dist`; source maps remain disabled.
@@ -242,9 +240,9 @@ Sample data is reachable before auth exists, following the ledger-sync pattern: 
 
 ## Status
 
-Current version: **0.9.1**, dated **2026-11-26**: the SPA's `/tree` starts the workspace chunk, elk-api and the ELK worker downloading in the same run that sends `/api/tree` (`warmTree` in `frontend/src/App.tsx`, `warmLayoutWorker` in `lib/tree/layout.ts`), where they used to download one after another once the read had answered, and the Pages build preconnects to the API origin. 0.9.0 (2026-11-09) inventoried and decided every implicit state machine in the app ([.claude/rules/state.md](.claude/rules/state.md)) -- the workspace's surfaces are one machine, so a strip, a profile and the feed never stack on a phone and a profile survives a detail-level switch; the four record forms share one write lifecycle, so no delete is confirmed under a save; record links are decided from one table; the account menu no longer opens under the share panel. 0.8.2 (2026-10-31) wrote down the tree acceptance rules and moved the area rules into `.claude/rules/`. 0.8.1 (2026-10-28) gave every line between two generations a lane of its own, at least a third of the gap from the cards (a crowded gap grows to fit), and stood a remarried person between the people they married -- found by watching 0.8.0 in production, where three marriages and two families shared lines. It builds on 0.8.0 (2026-10-28): a whole-repository audit with every finding fixed -- an email-takeover path in SPA sign-in closed, contact values off the tree view, access changes left to a graph's owner, ceilings on every write, folding that actually folds, lines that draw on, brackets centred in their gap, layout in a Web Worker, and a real sample family from Wikidata (Queen Victoria's and Christian IX's: 216 people from 228 records in two trees joined by 12 links). 0.8.0 built on 0.7.0 (2026-10-28): a tap only picks a person, the `+` and a second tap open one small strip at the card, and a write is choreographed. 0.6.0 built the family from the canvas with `+` handles above, beside and below the viewed card. Both workspace packages record 0.9.1, and `/api/health` reports the root package version after deploy. 0.4.0 was released and deployed on **2026-09-10**. See [CHANGELOG.md](CHANGELOG.md).
+The current version is in `package.json` and `/api/health` reports the deployed one. What each release changed is in [CHANGELOG.md](CHANGELOG.md).
 
-0.4.0 added Tree / People navigation, profile sections, private contact editing, owner-consent record linking, confirmed deletion of unclaimed people, and attachment/detachment of existing children with explicit parent roles. Account-linked profiles cannot be deleted. Photo uploads still need an approved private-storage provider and verified authentication; avatars remain initials.
+Account-linked profiles cannot be deleted. Photo uploads need an approved private-storage provider and verified authentication first; until then avatars are initials.
 
 The 0.4.0 validation record and the dated historical observations are in [docs/agent-history.md](docs/agent-history.md).
 
@@ -254,15 +252,15 @@ Setup for a fresh clone is [docs/SETUP.md](docs/SETUP.md). Production is [docs/D
 
 **`deploy.yml` runs `db:migrate`, never `db:push`.** Missing production `DATABASE_URL` or `PRODUCTION_URL` fails the relevant job. Vercel's Git integration builds independently, so this workflow cannot guarantee that migrations finish before application promotion; runtime changes must tolerate that ordering. CI passes a blank `DATABASE_URL` and a throwaway `AUTH_SECRET`, and needs no production database secret.
 
-**`ci.yml` remains inline.** Historically, `Sagargupta16/shared-workflows` gained `run-typecheck`, `tests-before-build`, and `build-env` on 2026-08-05, while Kinfolk kept its repo-specific built-CSS guard. The current workflow retains that guard alongside tests and auditing.
+**`ci.yml` stays inline** because it carries this repo's own built-CSS guard beside the tests and the audit.
 
 The editor is the canvas: tap a person to pick them, and use the `+` above their card for a parent, beside it for a partner, and below it (one shared `+` under a couple) for a child; siblings are children of their parents. Tap the picked card again to change their name or year, open their full profile, or delete them. 0.6.0 removed the role picker, the More-details form, the toolbar and panel Add relative buttons, and the Connect existing people panel; the server actions behind that panel (`addRelation`, `addUnion`, `addChild`, `removeChild`) remain on the action API with no UI. Removing a connection preserves the person's record. Private contact values are edited on a separate authorized page, and **Link family records** in the account menu handles owner consent.
 
-Sign-in works end to end as of 2026-07-29: the GitHub OAuth app exists, a real round trip completed, and sign-out is verified down to the session row being deleted from Postgres. Sharing by invite shipped alongside it (invite by email or GitHub username, 14-day expiry, `viewer` by default, claimed in the `signIn` event) with 10 live checks including viewer-cannot-edit and expired-invite-refused. There is no mail sender, so an invite returns its explanatory text for the inviter to pass on.
+Sharing is by invite: email or GitHub username, 14-day expiry, `viewer` by default, claimed in the `signIn` event. There is no mail sender, so an invite returns its explanatory text for the inviter to pass on.
 
 Photo storage remains unconfigured. Do not expose `photoKey` as an image URL or enable uploads before the private provider and authentication flow are approved.
 
-The canvas was screenshotted for the first time on 2026-07-30, and that is what found the rework. Earlier sessions could only measure per-element (the Browser pane would not composite -- `document.visibilityState === "hidden"` -- so edge paths read 0), and every individual value checked out: each token cleared its contrast floor, each stroke weight sat on the scale. The picture was still wrong, because nothing per-element can see that 52 lines share a canvas. **Screenshot the canvas before claiming a visual change is done** -- a metric per mark cannot answer how the marks add up.
+**Screenshot the canvas before claiming a visual change is done.** Every per-element check once passed while the whole picture was wrong; a metric per mark cannot show how the marks add up.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
