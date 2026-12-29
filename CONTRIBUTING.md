@@ -32,10 +32,7 @@ Drizzle migrations in `drizzle/*.sql` and their metadata are versioned schema hi
 Run the complete local gate before opening a pull request:
 
 ```bash
-pnpm lint
-pnpm test
-pnpm typecheck
-pnpm --dir frontend typecheck
+pnpm check    # lint, both typechecks, tests
 pnpm build
 pnpm --dir frontend build
 pnpm audit --audit-level=low

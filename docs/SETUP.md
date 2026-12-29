@@ -106,10 +106,7 @@ pnpm dev --port 3007
 ## Verify changes without production data
 
 ```bash
-pnpm test
-pnpm lint
-pnpm typecheck
-pnpm --dir frontend typecheck
+pnpm check    # lint, both typechecks, tests
 pnpm build
 pnpm --dir frontend build
 ```

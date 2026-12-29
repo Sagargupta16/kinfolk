@@ -12,13 +12,10 @@ Live: the Vite SPA at <https://sagargupta.online/kinfolk/> (GitHub Pages), the A
 pnpm install
 pnpm dev --port 3007
 pnpm --dir frontend dev        # the SPA; proxies /api to port 3007
-pnpm lint
-pnpm typecheck
-pnpm --dir frontend typecheck
-pnpm test
+pnpm check                     # lint, both typechecks, tests
 ```
 
-- CI also runs `pnpm audit --audit-level=low`, both builds and a grep of the built CSS for dead Tailwind utilities. An audit failure can come from a new advisory rather than from your change. [CONTRIBUTING.md](CONTRIBUTING.md) lists the whole gate for contributors.
+- CI runs the same `pnpm check`, then `pnpm audit --audit-level=low`, both builds and a grep of the built CSS for dead Tailwind utilities. An audit failure can come from a new advisory rather than from your change. [CONTRIBUTING.md](CONTRIBUTING.md) lists the whole gate for contributors.
 - `pnpm test` uses synthetic identities and an in-memory PGlite database built from the committed migrations. It loads no environment file and needs no credentials.
 - A canvas change is checked in both frontends, by looking as well as measuring: every per-element check has passed while the whole picture was wrong. The `kinfolk-canvas-verification` skill has the matrix and the expected counts.
 - After a layout change run `pnpm bench:layout` and update the README table from its output.

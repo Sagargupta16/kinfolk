@@ -32,10 +32,7 @@ Run the complete gate once after the release candidate is stable:
 
 ```bash
 pnpm install --frozen-lockfile
-pnpm lint
-pnpm typecheck
-pnpm --dir frontend typecheck
-pnpm test
+pnpm check
 pnpm audit --audit-level=low
 pnpm build
 pnpm --dir frontend build
