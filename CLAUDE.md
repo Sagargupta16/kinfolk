@@ -84,7 +84,7 @@ What matters only for one part of the code is in `.claude/rules/`, and each file
 ## Rules here
 
 - **Contact values never reach the browser with the tree.** A card shows only which channels exist, because a canvas gets screenshotted. `FusedPerson.contacts` carries no `value`, values load only on the contact page (`contactState`), and they default to `visibility: "tree"`, the narrowest. Server-side filtering in [lib/tree/visibility.ts](lib/tree/visibility.ts) alone decides what a viewer receives.
-- **Every mutation gets its permission from [lib/tree/authz.ts](lib/tree/authz.ts),** never from the read path.
+- **Every mutation gets its permission from [lib/tree/authz.ts](lib/tree/authz.ts),** never from the read path. The one exception is proposing a link between two families ([lib/tree/link-actions.ts](lib/tree/link-actions.ts)): that needs ownership of the one tree and read access to the other, so being an editor is not enough.
 - **Unexpected API failures log only a non-sensitive stage or operation.** Browser responses stay generic, and error objects (SQL, bound values, provider payloads) are not persisted.
 - Set secrets only through the deployment provider's trusted secret interface. Never put credentials in automation transcripts, commands, logs, issues, or repository files.
 - **Never send real user records, credentials or private deployment data to an external LLM API.** Synthetic fixtures get the same secret and PII review as any other outbound data.
