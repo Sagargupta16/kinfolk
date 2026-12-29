@@ -36,7 +36,7 @@ pnpm lint
 pnpm typecheck
 pnpm --dir frontend typecheck
 pnpm test
-pnpm audit --audit-level high
+pnpm audit --audit-level=low
 pnpm build
 pnpm --dir frontend build
 ```

@@ -23,11 +23,9 @@ paths:
 
 # State machines
 
-Written 2026-11-09, when every implicit state machine in the app was inventoried (0.9.0). Loads when a file matching `paths:` is read or edited.
-
 ## The rule
 
-**State that has to agree with other state is one transition in one machine, never an effect that patches it afterwards.** Every bug this replaced had the same shape: two pieces of state kept consistent by an effect, a nonce or a hand-written "close the other one" in each handler, and one ordering nobody had patched. A panel reopened itself after arriving from search (a travel request that was never acknowledged); a feed button toggled a rail the viewer could not see (the profile lived in another component); a strip painted over the profile it opened (an effect closed it, for one ordering only); a strip and a profile stacked along the bottom of a phone (the other ordering); the first person was added twice (no state for "saved, waiting for the view").
+**State that has to agree with other state is one transition in one machine, never an effect that patches it afterwards.** Two pieces of state kept consistent by an effect, a nonce or a hand-written "close the other one" in each handler always leave one ordering unpatched: a panel reopens itself, a toggle acts on a rail the viewer cannot see, two surfaces stack on a phone, the first person is added twice.
 
 So, before adding state to a component, ask what it must agree with. If anything:
 

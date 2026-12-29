@@ -25,8 +25,6 @@ paths:
 
 # Read access, write permission and privacy
 
-Moved verbatim from `CLAUDE.md` on 2026-10-31. Loads when a file matching `paths:` is read or edited.
-
 ## Gotchas
 
 - **Phone numbers are stored as entered, never normalised.** Relatives abroad have country codes, older records have landlines, and rewriting the string loses information the owner deliberately typed. Dedupe compares trimmed + lowercased values only.
