@@ -16,11 +16,9 @@ paths:
 
 # Database and stored relations
 
-Moved verbatim from `CLAUDE.md` on 2026-10-31. Loads when a file matching `paths:` is read or edited.
-
 ## Gotchas
 
-- **Neon HTTP supports atomic `db.batch()` transactions, but not interactive `db.transaction()` callbacks.** The original quick-add used the unsupported callback API and failed at runtime despite type-checking; the removed live smoke script caught that defect. In 0.4.0, related writes use `db.batch()` so an error rolls back the batch. Keep race checks inside that transaction: claim a partner slot conditionally, lock the tree before checking child ancestry, and clean up a lost claim inside the same batch. The isolated PGlite suite exercises these paths through the Neon HTTP adapter. Never replace a batch with separate writes or broad compensating deletes.
+- **Neon HTTP supports atomic `db.batch()` transactions, but not interactive `db.transaction()` callbacks.** The callback API type-checks and fails only at runtime. Related writes use `db.batch()` so an error rolls back the batch. Keep race checks inside that transaction: claim a partner slot conditionally, lock the tree before checking child ancestry, and clean up a lost claim inside the same batch. The isolated PGlite suite exercises these paths through the Neon HTTP adapter. Never replace a batch with separate writes or broad compensating deletes.
 - **Auth.js Drizzle adapter matches account columns by TS property name in snake_case.** `refresh_token`, `access_token`, `expires_at`, `token_type`, `id_token`, `session_state` stay snake_case in [lib/db/schema.ts](lib/db/schema.ts) even though the rest of the schema is camelCase. `expires_at` must be `integer` (OAuth epoch seconds), not a timestamp. Renaming them to camelCase produces a `DefaultPostgresAccountsTable` type error.
 - **Directed relations are stored one way only.** "mentee" is not a stored value; it is the `mentor` row read from the other end via `relationLabel()`. Adding an inverse enum member would let the same fact exist as two rows with nothing to reconcile them.
 - **Symmetric relations get id-sorted endpoints via `canonicalPair()`.** That is what makes the unique index able to reject a duplicate friendship recorded from either side. Directed kinds keep caller order, because A holds the role. Never insert a relation without going through `canonicalPair()`.
