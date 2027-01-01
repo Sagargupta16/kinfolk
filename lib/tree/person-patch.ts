@@ -145,7 +145,7 @@ type PersonPatchResult =
 export function buildPersonPatch(form: FormData): PersonPatchResult {
 	const patch: Record<string, unknown> = {};
 
-	const length = tooLong(form, [...TEXT_FIELDS, "name"]);
+	const length = tooLong(form, [...TEXT_FIELDS, "name", "birthYear", "deathYear"]);
 	if (length) return { ok: false, error: length };
 	const date = invalidDate(
 		form,

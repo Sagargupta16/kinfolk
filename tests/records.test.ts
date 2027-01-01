@@ -35,6 +35,12 @@ describe("record integrity", () => {
 		});
 	});
 
+	it.each(["birthPlace", "birthYear", "deathYear"])("refuses an overlong %s", (key) => {
+		const form = new FormData();
+		form.set(key, "x".repeat(2001));
+		expect(buildPersonPatch(form)).toMatchObject({ ok: false });
+	});
+
 	it("distinguishes an omitted date from an intentional erasure", () => {
 		const form = new FormData();
 		form.set("givenName", "Name");

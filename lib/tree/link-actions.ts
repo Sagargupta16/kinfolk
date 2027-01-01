@@ -46,8 +46,8 @@ function proposalsFor(userId: string, linkId?: string) {
 				familyName: personB.familyName,
 				nickname: personB.nickname,
 			},
-			treeA: { name: treeA.name, ownerId: treeA.ownerId },
-			treeB: { name: treeB.name, ownerId: treeB.ownerId },
+			treeA: { id: treeA.id, name: treeA.name, ownerId: treeA.ownerId },
+			treeB: { id: treeB.id, name: treeB.name, ownerId: treeB.ownerId },
 		})
 		.from(personLinks)
 		.innerJoin(personA, eq(personA.id, personLinks.personAId))
@@ -139,10 +139,16 @@ export async function linkState(): Promise<LinkState> {
 				decides: mayDecide(userId, link.proposedById, ta.ownerId, tb.ownerId),
 				proposed: link.proposedById === userId,
 			});
+			// The row outlives the access it was made with, and these are live names: after an
+			// unlink or a removed membership only somebody asked to decide may still read them.
+			const record = (person: typeof a, tree: typeof ta) =>
+				access.has(tree.id) || open.includes("accept")
+					? `${displayName(person)} · ${tree.name}`
+					: "A record you can no longer see";
 			return {
 				id: link.id,
-				a: `${displayName(a)} · ${ta.name}`,
-				b: `${displayName(b)} · ${tb.name}`,
+				a: record(a, ta),
+				b: record(b, tb),
 				note: link.note,
 				status: link.status,
 				canDecide: open.includes("accept"),

@@ -416,6 +416,11 @@ describe("cross-family consent", () => {
 		expect((await loadTreeView(other))?.stats.merged).toBe(1);
 		expect(await decideLink(form({ linkId, decision: "revoke" }))).toMatchObject({ ok: true });
 		expect((await treeAccessForUser(other)).access.size).toBe(1);
+		expect((await linkState()).proposals[0]).toMatchObject({
+			a: "A record you can no longer see",
+			b: "Other record · Other family",
+			status: "revoked",
+		});
 		expect((await (await testDatabase()).engine.query("SELECT id FROM people")).rows).toHaveLength(
 			2,
 		);

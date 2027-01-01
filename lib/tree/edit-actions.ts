@@ -842,7 +842,7 @@ export async function addRelative(form: FormData): Promise<Result> {
 
 	const { givenName, familyName } = nameColumns(form);
 	if (!givenName && !familyName) return { ok: false, error: "Type their name first." };
-	const length = tooLong(form, ["name", "givenName", "familyName"]);
+	const length = tooLong(form, ["name", "givenName", "familyName", "birthYear"]);
 	if (length) return { ok: false, error: length };
 	// A tab still open on the previous version can post a batch. Refused out loud, because
 	// quietly adding one of the three people it asked for would report success for a lie.
