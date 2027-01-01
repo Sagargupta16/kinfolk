@@ -6,6 +6,28 @@ Dates are absolute. Each entry says what changed and, where it matters, what was
 measured to know it was right -- several of the fixes below were invisible to a file
 read and only showed up on a live canvas.
 
+## 0.9.2 -- 2027-01-01
+
+Three checks tightened around record links, years and invites. No schema or migration
+change, and nothing changes for families that are linked now.
+
+### Security
+
+- **Link family records names a record only to somebody who may see it.** The panel reads
+  each name live. It now does so only for a family the viewer can still open, or for the
+  owner being asked to decide; any other entry reads "A record you can no longer see" and
+  keeps its status.
+- **Birth and death years have the same 2,000 character limit as every other detail,** when
+  a person is added and when they are edited.
+- **An invite by email is matched against the address GitHub reports at that sign-in,** on
+  the server-rendered sign-in as it already was in the SPA, never the address stored when
+  the account was created.
+
+### Fixed
+
+- The links in `.claude/rules/` and `docs/agent-history.md` are relative to their own file,
+  so they open on GitHub.
+
 ## 0.9.1 -- 2026-11-26
 
 Opening the tree starts its downloads with the read of the family instead of after it.

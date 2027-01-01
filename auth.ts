@@ -126,7 +126,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 				await db.update(users).set({ githubLogin: login }).where(eq(users.id, user.id));
 			}
 			await provisionGraph(user.id, user.name ?? null);
-			await claimInvites(user.id, user.email ?? null, login);
+			// The address GitHub reports today, as in the SPA's sign-in. `user` is the stored row,
+			// and an address can leave one account and be verified on another.
+			const email = typeof profile?.email === "string" ? profile.email : null;
+			await claimInvites(user.id, email, login);
 		},
 	},
 	pages: {
